@@ -5,13 +5,12 @@ import { Successful } from "./Successful";
 
 type ShowStepProps = {
     step: FormStep | 3;
+} & StepComponentProps;
 
-}
-
-const stepComponents = [PersonalInfo, Security, Profile, Successful];
+const stepComponents = [PersonalInfo, Security, Profile, Successful] as const;
 
 
-export const ShowStep = ({step}: ShowStepProps)=>{
+export const ShowStep = ({step, form}: ShowStepProps)=>{
 if(step===3){
     const Success = stepComponents[step];
     return <Success/>;
@@ -19,8 +18,8 @@ if(step===3){
 
     const ActiveStep = stepComponents[step];
 return (
-    <div className="">
-        <ActiveStep/>
+    <div className="w-full">
+        <ActiveStep form={form}/>
     </div>
   )
 };

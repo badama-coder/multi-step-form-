@@ -1,10 +1,11 @@
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
-import { Button } from "../ui/button";
 import { Field } from "../ui/field";
+import { NameInput } from "./inputs/NameInput";
+import { EmailInput } from "./inputs/EmailInput";
 
-export const PersonalInfo = () => {
+export const PersonalInfo = ({form}:StepComponentProps ) => {
   return (
     <div>
         <CardHeader>
@@ -13,30 +14,11 @@ export const PersonalInfo = () => {
             <CardDescription className="text-xs text-[#FAF5FF]">A few details to make this space your own.</CardDescription>
         </CardHeader>
       <CardContent>
-        <form>
           <div className="flex flex-col gap-4 py-4">
-            <div className="flex gap-5">
-              <div className="grid gap-2">
-                <Label htmlFor="firstname">First name</Label>
-                <Input id="firstname" type="firstname" placeholder="e.g. Alex" required />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="lastname">Last name</Label>
-                <Input id="lastname" type="lastname" placeholder="e.g. Morgan" required />
-              </div>
-            </div>
-            <div className="">
-              <div className="grid gap-2">
-                <Label htmlFor="email">Email address</Label>
-                <Input id="email" type="email" placeholder="you@example.com" required />
-              </div>
-            </div>
-            <div>A little connection starts with the right address.</div>
-            
-            
-
+            <NameInput control={form.control} name="firstName"/>
+            <NameInput control={form.control} name="lastName"/>
           </div>
-        </form>
+            <EmailInput control={form.control} name="email"/>
       </CardContent>
     </div>
   )

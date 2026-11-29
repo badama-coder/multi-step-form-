@@ -3,13 +3,24 @@
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Stepper } from "./stepper/Stepper";
 import { useState } from "react";
+import {useForm} from "react-hook-form";
+import {zodResolver} from "@hookform/resolvers/zod";
 import { FormSubmitSection } from "./FormSubmitSection";
 import { ShowStep} from "./ShowStep"
+import { registrationSchema } from "@/src/schema/register.schema";
+import { defaults } from "@/src/constants";
 
 
 export function Mainform() {
+  const form = useForm<RegisterValues>(
+    { resolver: zodResolver(registrationSchema),
+      mode: "onChange",
+      defaultValues: defaults,
+    }
+  )
   const [step, setStep] = useState<FormStep | 3>(0);
-  const submit = () => {
+  
+  const submit = (values:RegisterValues) => {
     setStep(3);
   };
   const startOver = () => {
@@ -23,6 +34,9 @@ export function Mainform() {
   
   const handleSubmit = (event:React.SubmitEvent<HTMLFormElement>)=> {
     event.preventDefault();
+
+    if (step===2) return form.handleSubmit(submit)(event);
+
     const nextStep = step === 0 ? 1 : 2;
     setStep(nextStep);
   };
@@ -30,12 +44,12 @@ export function Mainform() {
 
 
   return (
-    <Card className="w-full max-w-sm bg-[#281C36E0] text-white ">
+    <Card className="w-89.5 sm:w-136 bg-[#161822B8] text-[#F8FAFC] border border-[#FFFFFF1F] backdrop-filter: blur(16px)">
       <CardContent>
         <form onSubmit={handleSubmit}>
           <Stepper step={step + 1} />
            
-          <ShowStep step={step}/>
+          <ShowStep step={step} form={form}/>
 
           <FormSubmitSection step={step} onBack={handleBack} />
 

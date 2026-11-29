@@ -2,8 +2,11 @@ import {Field, FieldLabel, FieldGroup, } from "@/src/components/ui/field";
 import { Input } from "../ui/input";
 import { CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
 import { Button } from "../ui/button";
+import { PhoneNumberInput } from "./inputs/PhoneNumberInput";
+import { DateOfBirthInput } from "./inputs/DateOfBirthInput";
+import { ProfileImageInput } from "./inputs/ProfileImageInput";
 
-export const Profile = () => {
+export const Profile = ({form}:StepComponentProps ) => {
   return (
         <div>
             <CardHeader>
@@ -12,27 +15,10 @@ export const Profile = () => {
                 <CardDescription className="text-xs text-[#FAF5FF]">The finishing touches. A little personality goes a long way.</CardDescription>
             </CardHeader>
             <FieldGroup>
-                <Field>
-                    <FieldLabel htmlFor="password">Phone number</FieldLabel>
-                    <Input id="password" autoComplete="off" placeholder="99112233" />
-                    {/* <FieldError>This appears on invoices and emails.</FieldError> */}
-                </Field>
-                <Field>
-                    <FieldLabel htmlFor="password">Date of birth</FieldLabel>
-                    <Input id="confirm-password" autoComplete="off" placeholder="Choose your birthday" />
-                    {/* <FieldError>You must be 13 or older to join.</FieldError> */}
-                </Field>
-                <Field>
-                    <FieldLabel htmlFor="password">Profile photo</FieldLabel>
-                    <Input id="confirm-password" autoComplete="off" placeholder="Choose your birthday" />
-                    {/* <FieldError>You must be 13 or older to join.</FieldError> */}
-                </Field>
+                <PhoneNumberInput  control={form.control} name="phoneNumber"/>
+                <DateOfBirthInput  control={form.control} name="dateOfBirth"/>
+                <ProfileImageInput control={form.control} name="profileImage"/>
             </FieldGroup>
-            <div className="w-full">
-                <Button> ←   Back</Button>
-                <Button> Create my profile   →</Button>
-                <div className="text-[10px] flex justify-center ">Progress is saved when you click Continue.</div>
-            </div>
         </div>
   )
 }

@@ -9,7 +9,7 @@ type FormSubmitSectionProps = {
 
 export const FormSubmitSection = ({step, onBack}: FormSubmitSectionProps) => {
   return (
-    <div>
+    <div className='w-full'>
       {step > 0 && <Button onClick={onBack} type='button'>Back</Button>}
       <Button type='submit'> Continue   →</Button>
       <div className="text-[10px] flex justify-center ">Progress is saved when you click Continue.</div>
