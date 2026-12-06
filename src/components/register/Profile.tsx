@@ -6,7 +6,9 @@ import { PhoneNumberInput } from "./inputs/PhoneNumberInput";
 import { DateOfBirthInput } from "./inputs/DateOfBirthInput";
 import { ProfileImageInput } from "./inputs/ProfileImageInput";
 
+
 export const Profile = ({form}:StepComponentProps ) => {
+    
   return (
         <div>
             <CardHeader>

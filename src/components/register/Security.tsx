@@ -12,7 +12,7 @@ export const Security = ({form}:StepComponentProps ) => {
                 <CardTitle className="text-3xl font-bold">Keep it just yours.</CardTitle>
                 <CardDescription className="text-xs text-[#FAF5FF]">A strong password for everything that’s ahead.</CardDescription>
             </CardHeader>
-            <div>
+            <div className="space-y-2.5">
                 <PasswordInput control={form.control} name="password"/>
                 <PasswordInput control={form.control} name="confirmPassword"/>
             </div>
