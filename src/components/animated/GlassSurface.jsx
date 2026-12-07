@@ -280,8 +280,8 @@ const bendShape = (trace, edge, softness, calm, level) => {
 
 const GlassSurface = ({
   children,
-  width = 200,
-  height = 80,
+  width = /** @type {number | string} */ (200),
+  height = /** @type {number | string} */ (80),
   borderRadius = 20,
   borderWidth = 0.07,
   brightness = 50,
@@ -299,8 +299,9 @@ const GlassSurface = ({
   mixBlendMode = 'difference',
   refraction = true,
   renderer = 'auto',
-  backdrop,
-  shape,
+  backdrop = undefined,
+  shape= undefined,
+  contentClassName = '',
   className = '',
   style = {}
 }) => {
@@ -816,7 +817,7 @@ const GlassSurface = ({
         />
       )}
 
-      <div className="glass-surface__content">{children}</div>
+      <div className={`glass-surface__content ${contentClassName}`}>{children}</div>
     </div>
   );
 };

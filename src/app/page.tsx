@@ -33,8 +33,7 @@ const Home = () => {
           repulsionStrength={2}
           mouseInteraction
           intro
-          lightMode={false}
-        />
+          lightMode={false} backgroundColor={undefined} dpr={undefined} style={undefined}        />
       </div>
       <header className="absolute z-1 flex items-center border-b border-[#cab0ef24] py-2 lg:py-4">
         <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-white">
