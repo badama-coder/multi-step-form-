@@ -2,13 +2,14 @@
 
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Stepper } from "./stepper/Stepper";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import { FormSubmitSection } from "./FormSubmitSection";
 import { ShowStep} from "./ShowStep"
 import { registrationSchema } from "@/src/schema/register.schema";
 import { defaults, fields } from "@/src/constants";
+import { saveDraft, loadDraft } from "@/src/lib/ local-storage";
 
 
 
@@ -33,6 +34,13 @@ export function Mainform() {
     setStep(previousStep);
   };
   
+  useEffect(()=>{
+    const savedValues = loadDraft();
+    if (savedValues) {
+      form.reset({...defaults,...savedValues.values});
+      setStep(savedValues.step);
+    }
+  }, [])
   const handleSubmit = async (event:React.SubmitEvent<HTMLFormElement>)=> {
     event.preventDefault();
     if (step===3) return;
@@ -41,11 +49,10 @@ export function Mainform() {
     if (!valid) return;
 
     const nextStep = step === 0 ? 1 : 2;
+    saveDraft(nextStep, form.getValues());
     setStep(nextStep);
   };
   
-
-
   return (
     <Card className="w-89.5 sm:w-136 bg-[#161822B8] text-[#F8FAFC] border border-[#FFFFFF1F] backdrop-filter: blur(16px)">
       <CardContent>
