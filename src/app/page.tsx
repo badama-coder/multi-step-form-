@@ -44,7 +44,7 @@ const Home = () => {
         </Link>
       </header>
       
-      <main className=" absolute mx-auto grid min-h-0 w-full max-w-152 flex-1 grid-cols-1 content-center gap-2 py-3 sm:py-5 lg:max-w-304 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-8 xl:gap-20">
+      <main className=" absolute mx-auto grid min-h-0 h-full w-full max-w-152 flex-1 grid-cols-1 content-center gap-2 py-3 sm:py-5 lg:max-w-304 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-8 xl:gap-20">
         <section className="relative z-10 min-w-0">
           <h1 className="h-48 w-full text-[#faf5ff] sm:h-56 md:h-64 lg:h-80 xl:h-96 2xl:h-112">
             <TechText

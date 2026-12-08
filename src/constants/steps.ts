@@ -1,11 +1,17 @@
 import { Camera, Lock, User } from "lucide-react";
-
+import type { FieldPath } from "react-hook-form";
 
 export const STEPS = [
   { label: "Personal info", Icon: User },
   { label: "Security", Icon: Lock },
   { label: "Profile", Icon: Camera },
 ] as const;
+
+export const fields: Record<FormStep, FieldPath<RegisterValues>[]> = {
+  0: ["firstName", "lastName", "email"],
+  1: ["password", "confirmPassword"],
+  2: ["phoneNumber", "dateOfBirth", "profileImage"],
+};
 
 export const copy = {
   0: {

@@ -8,7 +8,8 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import { FormSubmitSection } from "./FormSubmitSection";
 import { ShowStep} from "./ShowStep"
 import { registrationSchema } from "@/src/schema/register.schema";
-import { defaults } from "@/src/constants";
+import { defaults, fields } from "@/src/constants";
+
 
 
 export function Mainform() {
@@ -32,10 +33,12 @@ export function Mainform() {
     setStep(previousStep);
   };
   
-  const handleSubmit = (event:React.SubmitEvent<HTMLFormElement>)=> {
+  const handleSubmit = async (event:React.SubmitEvent<HTMLFormElement>)=> {
     event.preventDefault();
-
+    if (step===3) return;
     if (step===2) return form.handleSubmit(submit)(event);
+    const valid = await form.trigger(fields[step], {shouldFocus: true});
+    if (!valid) return;
 
     const nextStep = step === 0 ? 1 : 2;
     setStep(nextStep);
