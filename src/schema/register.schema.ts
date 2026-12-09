@@ -25,3 +25,12 @@ const fieldValues = z.object({
 const verifyPassword = (values: z.infer<typeof fieldValues>) => values.password === values.confirmPassword;
 
 export const registrationSchema = fieldValues.refine(verifyPassword, {message: "Passwords do not match", path: ["confirmPassword"], when: ()=> true});
+
+export type RegistrationPayload = {
+  email: string;
+  lastName: string;
+  firstName: string;
+  phoneNumber: string;
+  dateOfBirth: string;
+  profileImage: string;
+};

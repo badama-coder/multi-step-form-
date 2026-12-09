@@ -9,7 +9,8 @@ import { FormSubmitSection } from "./FormSubmitSection";
 import { ShowStep} from "./ShowStep"
 import { registrationSchema } from "@/src/schema/register.schema";
 import { defaults, fields } from "@/src/constants";
-import { saveDraft, loadDraft } from "@/src/lib/ local-storage";
+import { saveDraft, loadDraft, deleteDraft } from "@/src/lib/ local-storage";
+import { saveValues, uploadImage } from "@/src/lib/cloud-storage";
 
 
 
@@ -22,7 +23,13 @@ export function Mainform() {
   )
   const [step, setStep] = useState<FormStep | 3>(0);
   
-  const submit = (values:RegisterValues) => {
+  const submit = async (values:RegisterValues) => {
+    const uploadedImage = values.profileImage;
+    const imagePathname = await uploadImage(uploadedImage);
+    const {email, firstName, lastName, phoneNumber, dateOfBirth} = values;
+    await saveValues({email, firstName, lastName, phoneNumber, dateOfBirth, profileImage: imagePathname});
+    deleteDraft();
+    form.reset(defaults);
     setStep(3);
   };
   const startOver = () => {
@@ -54,8 +61,7 @@ export function Mainform() {
   };
   
   return (
-    <Card className="w-89.5 sm:w-136 bg-[#161822B8] text-[#F8FAFC] border border-[#FFFFFF1F] backdrop-filter: blur(16px)">
-      <CardContent>
+    <Card className="relative sm:w-136 bg-transparent text-[#F8FAFC] border border-[#FFFFFF1F] px-5">
         <form onSubmit={handleSubmit}>
           <Stepper step={step + 1} />
            
@@ -64,7 +70,6 @@ export function Mainform() {
           <FormSubmitSection step={step} onBack={handleBack} />
 
         </form>
-      </CardContent>
     </Card>
   );
 }

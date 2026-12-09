@@ -9,7 +9,9 @@ export const loadDraft = () => {
     return parsed;  
 };
 
-export const deleteDraft = () => {};
+export const deleteDraft = () => {
+    localStorage.removeItem(STORAGE_KEY);
+};
 
 export const saveDraft = (step: number, values: RegisterValues) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({step, values}));

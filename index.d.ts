@@ -1,4 +1,4 @@
-import type { RegisterValues } from "@/schemas";
+
 import type { Control, FieldPath } from "react-hook-form";
 import {registrationSchema} from "@/src/schema/register.schema";
 import {z} from "zod";
