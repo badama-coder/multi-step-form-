@@ -68,7 +68,7 @@ export function Mainform() {
            
           <ShowStep step={step} form={form}/>
 
-          <FormSubmitSection step={step} onBack={handleBack} />
+          <FormSubmitSection step={step} onBack={handleBack} loading={form.formState.isSubmitting} />
 
         </form>
     </Card>

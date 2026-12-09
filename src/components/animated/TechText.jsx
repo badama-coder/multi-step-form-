@@ -35,6 +35,7 @@ const signed = value => (value > 0 ? `+${value}` : value < 0 ? `−${-value}` : 
 
 const TechText = ({
   text = 'React Bits',
+  lineBreakAfter = '',
   fontFamily = '',
   fontWeight = 600,
   fontSize = 150,
