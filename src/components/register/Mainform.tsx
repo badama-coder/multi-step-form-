@@ -48,9 +48,10 @@ export function Mainform() {
       setStep(savedValues.step);
     }
   }, [])
+
   const handleSubmit = async (event:React.SubmitEvent<HTMLFormElement>)=> {
     event.preventDefault();
-    if (step===3) return;
+    if (step===3) return startOver();
     if (step===2) return form.handleSubmit(submit)(event);
     const valid = await form.trigger(fields[step], {shouldFocus: true});
     if (!valid) return;
