@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +11,10 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -21,9 +26,10 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={inter.className}
     >
-      <body className="bg-black">{children}</body>
+      <body className="bg-[#09070e] bg-[radial-gradient(ellipse_at_78%_30%,#241336,transparent_46%),radial-gradient(ellipse_at_8%_96%,#1c112d,transparent_42%)] m-0 text-[#f6f2ff] antialiased scheme-dark">{children}</body>
+      
     </html>
   );
 };

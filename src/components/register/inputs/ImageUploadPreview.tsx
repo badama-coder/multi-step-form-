@@ -15,10 +15,13 @@ export const ImageUploadPreview = ({file, triggerFile, removeFile}: ImageUploadP
   };
   
     return (
-    <div>
-        <img ref={attachImage} className="size-16 "/>
-        <button onClick={triggerFile}>Choose again</button>
-        <button onClick={removeFile}>X</button>
+    <div className="bg-[#110c1861]! border border-[#CAD5E2] rounded-lg flex p-5 gap-5">
+        <img ref={attachImage} className="size-16 rounded-full  "/>
+        <div className="flex flex-col justify-center gap-2">
+          {file.name}
+          <button onClick={triggerFile} className="text-xs border rounded-xl px-1">Choose another photo</button>
+        </div>
+        <button onClick={removeFile} className="ml-40 font-semibold text-lg">x</button>
     </div>
   )
 }

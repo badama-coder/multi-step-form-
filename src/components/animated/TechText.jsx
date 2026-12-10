@@ -35,7 +35,7 @@ const signed = value => (value > 0 ? `+${value}` : value < 0 ? `−${-value}` : 
 
 const TechText = ({
   text = 'React Bits',
-  lineBreakAfter = '',
+  lineBreakAfter = "\n",
   fontFamily = '',
   fontWeight = 600,
   fontSize = 150,
@@ -72,6 +72,7 @@ const TechText = ({
   useEffect(() => {
     settingsRef.current = {
       text,
+      lineBreakAfter,
       fontFamily,
       fontWeight,
       fontSize,
@@ -202,6 +203,7 @@ const TechText = ({
     const ensureLayout = (s, ink) => {
       const key = [
         s.text,
+        s.lineBreakAfter,
         family(s),
         s.fontWeight,
         s.fontSize,
@@ -226,7 +228,12 @@ const TechText = ({
 
       const probe = scratchCtx;
       setFont(probe, s, s.fontSize);
-      let m = probe.measureText(s.text);
+      const displayText = s.lineBreakAfter
+        ? s.text.replace(s.lineBreakAfter + ' ', s.lineBreakAfter + '\n')
+        : s.text;
+      const lines = displayText.split('\n');
+      const widest = lines.reduce((a, b) => probe.measureText(a).width >= probe.measureText(b).width ? a : b);
+      let m = probe.measureText(widest);
       const fit = Math.min(
         1,
         (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
@@ -234,7 +241,7 @@ const TechText = ({
       );
       const size = s.fontSize * fit;
       setFont(probe, s, size);
-      m = probe.measureText(s.text);
+      m = probe.measureText(widest);
       const inkWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
       const inkHeight = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
       const margin = width * 0.05;

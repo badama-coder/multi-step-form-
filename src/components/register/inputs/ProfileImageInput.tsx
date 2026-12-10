@@ -23,7 +23,7 @@ export const ProfileImageInput = ({control, name}: RegistrationFieldProps) => {
     };
   return (
     <Field className={fieldState.invalid ? "text-red-500 gap-2" : "gap-2"}>
-        <FieldLabel htmlFor={field.name}>Profile photo</FieldLabel>
+        <FieldLabel htmlFor={field.name} className="font-bold">Profile photo</FieldLabel>
         <input ref={inputRef} type="file" onChange={handleChange} hidden/>
         {value? <ImageUploadPreview file={value} triggerFile={triggerFile} removeFile={removeFile}/> : <ImageUpload triggerFile={triggerFile}/>}
 
